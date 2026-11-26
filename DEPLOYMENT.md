@@ -61,10 +61,8 @@ Trước khi triển khai, chạy cùng agent Part 6 với Redis qua Compose tr�
 
 ## Bằng chứng
 
-- [Tổng quan project và hai service từ Railway CLI](screenshots/dashboard.png)
-- [Trạng thái deployment từ Railway CLI](screenshots/running.png)
+- [Dashboard Railway với agent và Redis đều Online](screenshots/dashboard.png)
+- [Deployment của agent ở trạng thái Active và log kiểm tra HTTP](screenshots/running.png)
 - [Kết quả kiểm tra HTTP qua URL public](screenshots/test.png)
-
-Hai ảnh trạng thái dùng dữ liệu `railway status --json` đã xác minh. Có thể thay bằng ảnh project canvas và deployment khi mở được giao diện web Railway.
 
 Khi đủ URL và ba ảnh CP6, kiểm lại các đường dẫn bài nộp, commit và push lên bản fork Public. Trên LMS, nộp link repo và kiểm tra trạng thái nộp. [Quy định nộp bài](SUBMISSION.md#deadline)
