@@ -84,6 +84,9 @@ KNOWLEDGE_BASE: list[tuple[list[str], str]] = [
     (["load balancer", "nginx", "round-robin"],
      "Load balancer như Nginx phân phối request tới nhiều instance theo round-robin, "
      "và bỏ qua instance không healthy."),
+    (["hpa", "horizontal pod autoscaler", "kubernetes autoscaling"],
+     "Kubernetes Horizontal Pod Autoscaler (HPA) điều chỉnh số pod replica dựa trên "
+     "mức sử dụng CPU, memory hoặc custom metrics như tốc độ request và độ dài hàng đợi."),
     (["p95", "p99", "percentile", "tail latency", "trung bình"],
      "Percentile p95 là ngưỡng mà 95% request nhanh hơn. Latency trung bình (average) che giấu "
      "tail latency, nên SLO thường đặt theo p95 hoặc p99."),
@@ -100,6 +103,10 @@ KNOWLEDGE_BASE: list[tuple[list[str], str]] = [
     (["slo", "sli", "error budget"],
      "SLI là chỉ số đo được (vd tỉ lệ request thành công), SLO là mục tiêu cho SLI (vd 99.5% trong 30 ngày). "
      "Error budget là phần được phép lỗi còn lại: 100% - SLO."),
+    (["jwt", "json web token"],
+     "API key là chuỗi bí mật mà server đối chiếu với khóa đã cấp. JWT là token có "
+     "chữ ký, có thể mang định danh và quyền của người dùng. Server kiểm tra chữ ký "
+     "cùng thời điểm hết hạn trước khi chấp nhận token."),
     (["token", "cost", "chi phí", "budget"],
      "Chi phí LLM tính theo token: cost = input_tokens x giá input + output_tokens x giá output. "
      "Cần theo dõi cost theo thời gian thực và đặt budget alert."),

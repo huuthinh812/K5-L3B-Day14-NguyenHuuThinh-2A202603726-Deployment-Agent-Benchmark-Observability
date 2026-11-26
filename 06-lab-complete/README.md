@@ -82,20 +82,21 @@ Script tự khởi động agent của bạn, gọi API thật, build và chạy
 ## Chạy local
 
 ```bash
-pip install -r requirements.txt
-cp .env.example .env
+# Chạy trong 06-lab-complete/
+export AGENT_API_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"
+docker compose up -d --build --wait
 
-# Chạy nhanh không cần Docker (cần Redis riêng nếu muốn test rate limit thật)
-AGENT_API_KEY=dev-key uvicorn app.main:app --reload
+curl -fsS http://localhost:8000/health
+curl -fsS http://localhost:8000/ready
+curl -fsS -X POST http://localhost:8000/ask \
+  -H "X-API-Key: $AGENT_API_KEY" -H "Content-Type: application/json" \
+  -d '{"question": "What is deployment?"}'
 
-# Chạy cả agent + redis
-docker compose up --build
-
-curl http://localhost:8000/health
-curl -X POST http://localhost:8000/ask \
-     -H "X-API-Key: dev-key" -H "Content-Type: application/json" \
-     -d '{"question": "What is deployment?"}'
+docker compose down
+unset AGENT_API_KEY
 ```
+
+Để chạy Uvicorn trực tiếp, cài `requirements.txt`, đặt `AGENT_API_KEY` và `REDIS_URL` trong môi trường rồi chạy `uvicorn app.main:app --workers 2`. Bạn có thể dùng `.env.example` làm mẫu cho `.env` khi dùng Compose hoặc khi khởi động Uvicorn với `--env-file .env`.
 
 ---
 
